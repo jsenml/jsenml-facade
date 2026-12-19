@@ -19,6 +19,8 @@ package io.github.jsenml.json;
 import io.github.jsenml.SenmlException;
 import io.github.jsenml.SenmlPack;
 import io.github.jsenml.json.spi.SenmlJsonCodecProvider;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.List;
 import java.util.ServiceLoader;
 
@@ -100,6 +102,19 @@ public final class SenmlJson {
   }
 
   /**
+   * Encodes a pack to UTF-8 encoded SenML JSON using the default JSON codec, writing it to given
+   * stream.
+   *
+   * @param pack pack to encode
+   * @param output target stream
+   * @throws SenmlException if no JSON provider is available or encoding fails
+   * @see #jsonCodec()
+   */
+  public static void toJson(SenmlPack pack, OutputStream output) {
+    jsonCodec().encode(pack, output);
+  }
+
+  /**
    * Decodes a pack from SenML JSON using the default JSON codec.
    *
    * @param json SenML JSON
@@ -121,6 +136,19 @@ public final class SenmlJson {
    */
   public static SenmlPack fromJson(byte[] json) {
     return jsonCodec().decode(json);
+  }
+
+  /**
+   * Decodes a pack from UTF-8 encoded SenML JSON read from given stream using the default JSON
+   * codec.
+   *
+   * @param input source stream
+   * @return decoded pack
+   * @throws SenmlException if no JSON provider is available or decoding fails
+   * @see #jsonCodec()
+   */
+  public static SenmlPack fromJson(InputStream input) {
+    return jsonCodec().decode(input);
   }
 
   /**

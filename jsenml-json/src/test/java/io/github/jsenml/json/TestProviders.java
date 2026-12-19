@@ -19,8 +19,13 @@ package io.github.jsenml.json;
 import io.github.jsenml.SenmlPack;
 import io.github.jsenml.SenmlRecord;
 import io.github.jsenml.json.spi.SenmlJsonCodecProvider;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.io.Reader;
+import java.io.UncheckedIOException;
 import java.io.Writer;
+import java.nio.charset.StandardCharsets;
 
 public final class TestProviders {
 
@@ -83,7 +88,39 @@ public final class TestProviders {
 
     @Override
     public void encode(SenmlPack pack, Writer writer) {
-      throw new UnsupportedOperationException();
+      try {
+        writer.write(name);
+      } catch (IOException e) {
+        throw new UncheckedIOException(e);
+      }
+    }
+
+    @Override
+    public byte[] encodeToBytes(SenmlPack pack) {
+      return name.getBytes(StandardCharsets.UTF_8);
+    }
+
+    @Override
+    public void encode(SenmlPack pack, OutputStream output) {
+      try {
+        output.write(encodeToBytes(pack));
+      } catch (IOException e) {
+        throw new UncheckedIOException(e);
+      }
+    }
+
+    @Override
+    public SenmlPack decode(byte[] json) {
+      return decode(new String(json, StandardCharsets.UTF_8));
+    }
+
+    @Override
+    public SenmlPack decode(InputStream input) {
+      try {
+        return decode(input.readAllBytes());
+      } catch (IOException e) {
+        throw new UncheckedIOException(e);
+      }
     }
 
     @Override
@@ -93,7 +130,16 @@ public final class TestProviders {
 
     @Override
     public SenmlPack decode(Reader reader) {
-      throw new UnsupportedOperationException();
+      StringBuilder json = new StringBuilder();
+      char[] buffer = new char[64];
+      try {
+        for (int read = reader.read(buffer); read >= 0; read = reader.read(buffer)) {
+          json.append(buffer, 0, read);
+        }
+      } catch (IOException e) {
+        throw new UncheckedIOException(e);
+      }
+      return decode(json.toString());
     }
   }
 

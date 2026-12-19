@@ -23,6 +23,9 @@ import static org.assertj.core.api.Assertions.tuple;
 import io.github.jsenml.SenmlException;
 import io.github.jsenml.SenmlPack;
 import io.github.jsenml.json.spi.SenmlJsonCodecProvider;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.charset.StandardCharsets;
@@ -53,6 +56,25 @@ class SenmlJsonTest {
   @Test
   void givenUtf8Bytes_whenDecodingFromJson_thenUsesDefaultCodecAndUtf8() {
     SenmlPack pack = SenmlJson.fromJson("żółć".getBytes(StandardCharsets.UTF_8));
+
+    assertThat(pack.getFirst().getName()).isEqualTo("high");
+    assertThat(pack.getFirst().getStringValue()).isEqualTo("żółć");
+  }
+
+  @Test
+  void givenOutputStream_whenEncodingToJson_thenUsesDefaultCodecAndUtf8() {
+    ByteArrayOutputStream output = new ByteArrayOutputStream();
+
+    SenmlJson.toJson(SenmlPack.of(), output);
+
+    assertThat(output.toByteArray()).isEqualTo("high".getBytes(StandardCharsets.UTF_8));
+  }
+
+  @Test
+  void givenInputStream_whenDecodingFromJson_thenUsesDefaultCodecAndUtf8() {
+    InputStream input = new ByteArrayInputStream("żółć".getBytes(StandardCharsets.UTF_8));
+
+    SenmlPack pack = SenmlJson.fromJson(input);
 
     assertThat(pack.getFirst().getName()).isEqualTo("high");
     assertThat(pack.getFirst().getStringValue()).isEqualTo("żółć");

@@ -57,7 +57,7 @@ public interface SenmlCborCodec {
   byte[] encode(SenmlPack pack);
 
   /**
-   * Encodes a pack to SenML CBOR, writing it to given stream. The stream is not closed.
+   * Encodes a pack to SenML CBOR, writing it to given stream.
    *
    * @param pack pack to encode
    * @param output target stream
@@ -75,7 +75,7 @@ public interface SenmlCborCodec {
   SenmlPack decode(byte[] cbor);
 
   /**
-   * Decodes a pack from SenML CBOR read from given stream. The stream is not closed.
+   * Decodes a pack from SenML CBOR read from given stream.
    *
    * @param input source stream
    * @return decoded pack

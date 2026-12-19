@@ -18,9 +18,10 @@ package io.github.jsenml.json;
 
 import io.github.jsenml.SenmlCodecException;
 import io.github.jsenml.SenmlPack;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.io.Reader;
 import java.io.Writer;
-import java.nio.charset.StandardCharsets;
 
 /**
  * Encodes and decodes {@link SenmlPack}s to and from SenML JSON representation ({@value
@@ -55,7 +56,7 @@ public interface SenmlJsonCodec {
   String encode(SenmlPack pack);
 
   /**
-   * Encodes a pack to SenML JSON, writing it to given writer. The writer is not closed.
+   * Encodes a pack to SenML JSON, writing it to given writer.
    *
    * @param pack pack to encode
    * @param writer target writer
@@ -70,9 +71,16 @@ public interface SenmlJsonCodec {
    * @return binary representation of an encoded SenML JSON
    * @throws SenmlCodecException if encoding fails
    */
-  default byte[] encodeToBytes(SenmlPack pack) {
-    return encode(pack).getBytes(StandardCharsets.UTF_8);
-  }
+  byte[] encodeToBytes(SenmlPack pack);
+
+  /**
+   * Encodes a pack to UTF-8 encoded SenML JSON, writing it to given stream.
+   *
+   * @param pack pack to encode
+   * @param output target stream
+   * @throws SenmlCodecException if encoding or writing fails
+   */
+  void encode(SenmlPack pack, OutputStream output);
 
   /**
    * Decodes a pack from SenML JSON.
@@ -84,7 +92,7 @@ public interface SenmlJsonCodec {
   SenmlPack decode(String json);
 
   /**
-   * Decodes a pack from SenML JSON read from given reader. The reader is not closed.
+   * Decodes a pack from SenML JSON read from given reader.
    *
    * @param reader source reader
    * @return decoded pack
@@ -99,7 +107,14 @@ public interface SenmlJsonCodec {
    * @return decoded pack
    * @throws SenmlCodecException if input is not a valid SenML JSON pack
    */
-  default SenmlPack decode(byte[] json) {
-    return decode(new String(json, StandardCharsets.UTF_8));
-  }
+  SenmlPack decode(byte[] json);
+
+  /**
+   * Decodes a pack from UTF-8 encoded SenML JSON read from given stream.
+   *
+   * @param input source stream
+   * @return decoded pack
+   * @throws SenmlCodecException if input is not a valid SenML JSON pack or reading fails
+   */
+  SenmlPack decode(InputStream input);
 }

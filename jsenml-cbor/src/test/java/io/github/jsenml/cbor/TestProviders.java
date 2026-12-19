@@ -19,8 +19,10 @@ package io.github.jsenml.cbor;
 import io.github.jsenml.SenmlPack;
 import io.github.jsenml.SenmlRecord;
 import io.github.jsenml.cbor.spi.SenmlCborCodecProvider;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 
 public final class TestProviders {
@@ -65,7 +67,11 @@ public final class TestProviders {
 
     @Override
     public void encode(SenmlPack pack, OutputStream output) {
-      throw new UnsupportedOperationException();
+      try {
+        output.write(name.getBytes(StandardCharsets.UTF_8));
+      } catch (IOException e) {
+        throw new UncheckedIOException(e);
+      }
     }
 
     @Override
@@ -79,7 +85,11 @@ public final class TestProviders {
 
     @Override
     public SenmlPack decode(InputStream input) {
-      throw new UnsupportedOperationException();
+      try {
+        return decode(input.readAllBytes());
+      } catch (IOException e) {
+        throw new UncheckedIOException(e);
+      }
     }
   }
 

@@ -19,6 +19,8 @@ package io.github.jsenml.cbor;
 import io.github.jsenml.SenmlException;
 import io.github.jsenml.SenmlPack;
 import io.github.jsenml.cbor.spi.SenmlCborCodecProvider;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.List;
 import java.util.ServiceLoader;
 
@@ -88,6 +90,18 @@ public final class SenmlCbor {
   }
 
   /**
+   * Encodes a pack to SenML CBOR using the default CBOR codec, writing it to given stream.
+   *
+   * @param pack pack to encode
+   * @param output target stream
+   * @throws SenmlException if no CBOR provider is available or encoding fails
+   * @see #cborCodec()
+   */
+  public static void toCbor(SenmlPack pack, OutputStream output) {
+    cborCodec().encode(pack, output);
+  }
+
+  /**
    * Decodes a pack from SenML CBOR using the default CBOR codec.
    *
    * @param cbor SenML CBOR
@@ -97,6 +111,18 @@ public final class SenmlCbor {
    */
   public static SenmlPack fromCbor(byte[] cbor) {
     return cborCodec().decode(cbor);
+  }
+
+  /**
+   * Decodes a pack from SenML CBOR read from given stream using the default CBOR codec.
+   *
+   * @param input source stream
+   * @return decoded pack
+   * @throws SenmlException if no CBOR provider is available or decoding fails
+   * @see #cborCodec()
+   */
+  public static SenmlPack fromCbor(InputStream input) {
+    return cborCodec().decode(input);
   }
 
   /**

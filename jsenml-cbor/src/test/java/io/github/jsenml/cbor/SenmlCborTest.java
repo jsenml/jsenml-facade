@@ -23,6 +23,9 @@ import static org.assertj.core.api.Assertions.tuple;
 import io.github.jsenml.SenmlException;
 import io.github.jsenml.SenmlPack;
 import io.github.jsenml.cbor.spi.SenmlCborCodecProvider;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.charset.StandardCharsets;
@@ -44,6 +47,25 @@ class SenmlCborTest {
         .isEqualTo("cbor-high".getBytes(StandardCharsets.UTF_8));
     assertThat(SenmlCbor.fromCbor("x".getBytes(StandardCharsets.UTF_8)).getFirst().getStringValue())
         .isEqualTo("x");
+  }
+
+  @Test
+  void givenOutputStream_whenEncodingToCbor_thenUsesDefaultCodec() {
+    ByteArrayOutputStream output = new ByteArrayOutputStream();
+
+    SenmlCbor.toCbor(SenmlPack.of(), output);
+
+    assertThat(output.toByteArray()).isEqualTo("cbor-high".getBytes(StandardCharsets.UTF_8));
+  }
+
+  @Test
+  void givenInputStream_whenDecodingFromCbor_thenUsesDefaultCodec() {
+    InputStream input = new ByteArrayInputStream("x".getBytes(StandardCharsets.UTF_8));
+
+    SenmlPack pack = SenmlCbor.fromCbor(input);
+
+    assertThat(pack.getFirst().getName()).isEqualTo("cbor-high");
+    assertThat(pack.getFirst().getStringValue()).isEqualTo("x");
   }
 
   @Test
