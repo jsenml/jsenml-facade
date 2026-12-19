@@ -71,6 +71,7 @@ CBOR works the same way with `SenmlCbor`.
 ./gradlew  # spotlessApply build
 ```
 
-See [Development](https://github.com/jsenml/jsenml-facade/blob/main/docs/Development.md) for conventions, CI and releasing.
+See [Development](https://github.com/jsenml/jsenml-facade/blob/main/docs/Development.md) for conventions, CI and
+releasing.
 
 Licensed under the [Apache License 2.0](LICENSE).

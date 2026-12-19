@@ -1,7 +1,7 @@
 # Contributing to JSenML Facade
 
-JSenML Facade is released under the [Apache License, Version 2.0][apache-2.0]. By contributing to this project, you agree
-that your contributions will be licensed under the same terms.
+JSenML Facade is released under the [Apache License, Version 2.0][apache-2.0]. By contributing to this project, you
+agree that your contributions will be licensed under the same terms.
 
 ## How to Contribute
 
