@@ -38,7 +38,7 @@ Add the module of the representation and a backend that implements it. Gradle:
 
 ```kotlin
 dependencies {
-    implementation("io.github.jsenml:jsenml-json:<version>")
+    implementation("io.github.jsenml:jsenml-json:0.1.0")
     // and a backend of the representation
 }
 ```
@@ -49,7 +49,7 @@ Maven:
 <dependency>
   <groupId>io.github.jsenml</groupId>
   <artifactId>jsenml-json</artifactId>
-  <version>${jsenml.version}</version>
+  <version>0.1.0</version>
 </dependency>
 ```
 
