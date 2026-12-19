@@ -1,0 +1,50 @@
+#!/bin/bash
+
+###############################################################################
+#
+#   An utility script to checking which Java version compiled each submodule
+#   of this project.
+#
+###############################################################################
+
+echo "=============================================================="
+echo "Verifying Java version for classes within JAR files."
+echo ""
+echo "  jsenml-json must be 52 (Java 8)"
+echo "  jsenml-cbor must be 52 (Java 8)"
+echo "  module-info must be 53 (Java 9), in META-INF/versions/9"
+echo ""
+echo "Note that JAR files must exist (./gradlew build)."
+echo ""
+
+echo "===== jsenml-json ====="
+javap \
+    -verbose \
+    -classpath jsenml-json/build/libs/jsenml-json-*-SNAPSHOT.jar \
+    io.github.jsenml.json.SenmlJson \
+    | grep "major version"
+
+echo "===== jsenml-json module-info ====="
+tmp="$(mktemp -d)"
+unzip -q -o jsenml-json/build/libs/jsenml-json-*-SNAPSHOT.jar 'META-INF/versions/9/module-info.class' -d "$tmp"
+javap \
+    -verbose \
+    "$tmp/META-INF/versions/9/module-info.class" \
+    | grep "major version"
+rm -rf "$tmp"
+
+echo "===== jsenml-cbor ====="
+javap \
+    -verbose \
+    -classpath jsenml-cbor/build/libs/jsenml-cbor-*-SNAPSHOT.jar \
+    io.github.jsenml.cbor.SenmlCbor \
+    | grep "major version"
+
+echo "===== jsenml-cbor module-info ====="
+tmp="$(mktemp -d)"
+unzip -q -o jsenml-cbor/build/libs/jsenml-cbor-*-SNAPSHOT.jar 'META-INF/versions/9/module-info.class' -d "$tmp"
+javap \
+    -verbose \
+    "$tmp/META-INF/versions/9/module-info.class" \
+    | grep "major version"
+rm -rf "$tmp"
