@@ -27,3 +27,6 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "jsenml-facade"
+
+include(":jsenml-json")
+include(":jsenml-cbor")
