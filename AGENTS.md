@@ -33,9 +33,8 @@ SenML representations (`jsenml-json`, `jsenml-cbor`) of JSenML; backends live in
 ./gradlew  # default: spotlessApply build (preferred)
 ```
 
-Upstream repositories are resolved from the local Maven repository only: run `./gradlew publishToMavenLocal` in them
-before building this one, also after changing them. Upstream versions are in
-`gradle/libs.versions.toml`.
+Upstream versions are in `gradle/libs.versions.toml`; to build against local changes of an upstream repository, see
+[Development](docs/Development.md).
 
 Let `spotlessApply` handle all formatting - never format manually.
 
