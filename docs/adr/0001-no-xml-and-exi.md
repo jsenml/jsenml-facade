@@ -17,5 +17,7 @@ Due to their popularity, only JSON and CBOR are supported by this library for no
 - `application/senml+xml` and `application/senml-exi` packs cannot be encoded or decoded.
 - Each representation has its own module, codec type and provider SPI, so one can be added later, as a new module,
   without changing existing ones.
+- A representation added after 1.0.0 is a minor release. Its codec type and provider SPI are not designed up front, as
+  without a backend there is nothing to check them against.
 
 [rfc8428]: https://www.rfc-editor.org/rfc/rfc8428

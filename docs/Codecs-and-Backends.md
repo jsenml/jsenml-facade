@@ -34,8 +34,8 @@ try (Reader reader = Files.newBufferedReader(path)) {
 }
 ```
 
-Every codec type declares its media type as `MEDIA_TYPE` (`application/senml+json`, `application/senml+cbor`), e.g. for
-HTTP content negotiation.
+Every entry point declares its media type as `MEDIA_TYPE` (`SenmlJson.MEDIA_TYPE` is `application/senml+json`,
+`SenmlCbor.MEDIA_TYPE` is `application/senml+cbor`), e.g. for HTTP content negotiation.
 
 ## Backend selection
 

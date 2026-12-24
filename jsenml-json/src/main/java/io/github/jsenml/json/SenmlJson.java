@@ -49,6 +49,9 @@ import java.util.ServiceLoader;
  */
 public final class SenmlJson {
 
+  /** Media type of SenML JSON representation, as registered by RFC 8428. */
+  public static final String MEDIA_TYPE = "application/senml+json";
+
   private static final CodecRegistry JSON =
       new CodecRegistry(
           SenmlJsonCodecProvider.class,

@@ -23,8 +23,8 @@ import java.io.OutputStream;
 
 /**
  * Encodes and decodes {@link SenmlPack}s to and from SenML CBOR representation ({@value
- * #MEDIA_TYPE}), as defined in <a href="https://www.rfc-editor.org/rfc/rfc8428#section-6">RFC 8428,
- * Section 6</a>.
+ * SenmlCbor#MEDIA_TYPE}), as defined in <a
+ * href="https://www.rfc-editor.org/rfc/rfc8428#section-6">RFC 8428, Section 6</a>.
  *
  * <p>This codec handles CBOR only. Registered SenML labels are encoded as integer map keys (see
  * {@link SenmlCborFormat}), the data value ({@code vd}) as a byte string, and numbers in their most
@@ -43,9 +43,6 @@ import java.io.OutputStream;
  * 8428, Section 6). Extensions are encoded as text-string labels.
  */
 public interface SenmlCborCodec {
-
-  /** Media type of SenML CBOR representation, as registered by RFC 8428. */
-  String MEDIA_TYPE = "application/senml+cbor";
 
   /**
    * Encodes a pack to SenML CBOR.

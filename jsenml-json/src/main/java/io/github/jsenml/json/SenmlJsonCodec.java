@@ -25,8 +25,8 @@ import java.io.Writer;
 
 /**
  * Encodes and decodes {@link SenmlPack}s to and from SenML JSON representation ({@value
- * #MEDIA_TYPE}), as defined in <a href="https://www.rfc-editor.org/rfc/rfc8428#section-5">RFC 8428,
- * Section 5</a>.
+ * SenmlJson#MEDIA_TYPE}), as defined in <a
+ * href="https://www.rfc-editor.org/rfc/rfc8428#section-5">RFC 8428, Section 5</a>.
  *
  * <p>This codec handles JSON only. Other SenML representations (e.g. CBOR) are handled by separate
  * codec types with their own provider SPI.
@@ -42,9 +42,6 @@ import java.io.Writer;
  * which causes the whole pack to be rejected, as required by RFC 8428, Section 4.4.
  */
 public interface SenmlJsonCodec {
-
-  /** Media type of SenML JSON representation, as registered by RFC 8428. */
-  String MEDIA_TYPE = "application/senml+json";
 
   /**
    * Encodes a pack to SenML JSON.

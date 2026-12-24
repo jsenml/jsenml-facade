@@ -49,6 +49,9 @@ import java.util.ServiceLoader;
  */
 public final class SenmlCbor {
 
+  /** Media type of SenML CBOR representation, as registered by RFC 8428. */
+  public static final String MEDIA_TYPE = "application/senml+cbor";
+
   private static final CodecRegistry CBOR =
       new CodecRegistry(
           SenmlCborCodecProvider.class,
